@@ -24,6 +24,30 @@
           "value": "该递推为数列提供了纯算术的工具,奇偶性与模 3 的结论表明 Bala 的与 6 互素的条件不能放宽。\n\n利用微分系统(正弦伴随级数的导数等于解级数的五次幂,解级数的导数等于正弦伴随级数乘以解级数的四次幂)及不变量(解级数的平方减去正弦伴随级数的平方等于一),对解级数的各次幂求两次导数得到各列的递推。将递推模 2 与模 3 约化,并用归纳法得到奇偶性与模 3 的符号规律。"
         }
       },
+      "review": {
+        "boundary_cases": "k=0 included (recurrence gives A(n,0)=0 for n>=1). n=0 included for oddness (a(0)=1), excluded for the mod 3 statement (a(0)=1 while (-1)^{-1} would be -1).",
+        "correspondence": {
+          "conclusion": "A(0,k)=1; A(n,k)=k(k+4)A(n-1,k+8)-k(k+3)A(n-1,k+6) for n>=1; a(n) is an odd integer for all n; a(n) is congruent to (-1)^{n-1} mod 3 for n >= 1.",
+          "correspondence": "colA C n k = (2n)![x^{2n}]C^k is the source's A(n,k). The Lean states A(0,k)=1 for all k, the recurrence `A(n,k)=k(k+4)A(n-1,k+8)-k(k+3)A(n-1,k+6)` in ℚ for n ≥ 1 (so the ℕ subtraction n-1 is safe), oddness of an integer equal to a(n)=A(n,1) for every n ≥ 0, and a(n) ≡ (-1)^{n-1} (mod 3) for n ≥ 1 (the exponent n-1 in ℕ is safe under 1 ≤ n). These are exactly the lemma's assertions with the source's ranges, and the existence conjunct makes them non-vacuous.",
+          "definitions": "C as in eq:source; $A(n,k)=(2n)![x^{2n}]C^k$; $a(n)=A(n,1)$.",
+          "hypotheses": "C solves eq:source.",
+          "reviewer": "site-review-M5kXdoLygfxI8dNx9QSqveq0i1hlxX_BfFPtcmceudA",
+          "scope": "Original curated target direct-6d862f2fa3cc26041758f9f5 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $A(n,k)=(2n)!\\,[x^{2n}]C^k$ with $C$ as above, so $a(n)=A(n,1)$. Then $A(0,k)=1$ for all $k\\ge0$, and for $n\\ge1$, $k\\ge0$: $A(n,k)=k(k+4)A(n-1,k+8)-k(k+3)A(n-1,k+6)$. Moreover every $a(n)$ is an odd integer, and $a(n)\\equiv(-1)^{n-1}\\pmod3$ for $n\\ge1$."
+        },
+        "dependencies": "ODE system S'=C^5, C'=SC^4 and invariant C^2-S^2=1 (proof of thm:main).",
+        "domains": "k, n natural numbers.",
+        "evidence": {
+          "audit_sha256": "845b513891ece463f624b923728fe1900f8f9287b8574ec595ac8f5d41c13375",
+          "owner_pull_request": 1,
+          "proposal_sha256": "08a0cd7791fd3d5104ffb1e645ee7699ca0cbf3e9bdc9b592df8dac80cb9acc1"
+        },
+        "nonvacuity": "Existence of C (thm:main); A(1,k)=k by the source proof.",
+        "preparer": "site-publication-4d8e368057e979be9ea65486011bde3f08d94c33",
+        "reviewer": "site-review-M5kXdoLygfxI8dNx9QSqveq0i1hlxX_BfFPtcmceudA",
+        "source_sha256": "49f02cabd78224719a0e5201c6a5e59e73263b463cb1867fe30e27872e055e70",
+        "target_digest": "b75f588c4e58a30b0023aaeb1c42f049d004ba4a05ffb04aca3f63db7c3a3ab7"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "4d8e368057e979be9ea65486011bde3f08d94c33",
         "sha256": "49f02cabd78224719a0e5201c6a5e59e73263b463cb1867fe30e27872e055e70"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b75f588c4e58a30b0023aaeb1c42f049d004ba4a05ffb04aca3f63db7c3a3ab7"
     }
   }
