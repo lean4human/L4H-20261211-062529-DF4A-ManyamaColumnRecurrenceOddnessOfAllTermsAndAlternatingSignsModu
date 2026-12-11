@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-062529-DF4A-ManyamaColumnRecurrenceOddnessOfAllTermsAndAlternatingSignsModu",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $A(n,k)=(2n)!\\,[x^{2n}]C^k$ with $C$ as above, so $a(n)=A(n,1)$. Then $A(0,k)=1$ for all $k\\ge0$, and for $n\\ge1$, $k\\ge0$: $A(n,k)=k(k+4)A(n-1,k+8)-k(k+3)A(n-1,k+6)$. Moreover every $a(n)$ is an odd integer, and $a(n)\\equiv(-1)^{n-1}\\pmod3$ for $n\\ge1$.",
+          "title": "Manyama column recurrence, oddness of all terms and alternating signs modulo 3",
+          "value": "The recurrence gives a purely arithmetic handle on the sequence, and the parity and modulo 3 facts show that Bala's condition of coprimality to 6 cannot be weakened.\n\nUsing the system in which the derivative of the sine companion series is the fifth power of the solution series and the derivative of the solution series is the sine companion series times the fourth power of the solution series, together with the invariant that the square of the solution series minus the square of the sine companion series equals one, one differentiates each power of the solution series twice to obtain the recurrence for the columns. Reducing the recurrence modulo 2 and 3 yields the parity and the modulo 3 sign pattern by induction."
+        },
+        "zh": {
+          "statement": "设 $A(n,k)=(2n)!\\,[x^{2n}]C^k$,$C$ 同上,则 $a(n)=A(n,1)$。对所有 $k\\ge0$ 有 $A(0,k)=1$,且对 $n\\ge1$,$k\\ge0$:$A(n,k)=k(k+4)A(n-1,k+8)-k(k+3)A(n-1,k+6)$。此外每个 $a(n)$ 都是奇整数,且 $n\\ge1$ 时 $a(n)\\equiv(-1)^{n-1}\\pmod3$。",
+          "title": "Manyama 列递推、各项为奇数及模 3 的正负交替",
+          "value": "该递推为数列提供了纯算术的工具,奇偶性与模 3 的结论表明 Bala 的与 6 互素的条件不能放宽。\n\n利用微分系统(正弦伴随级数的导数等于解级数的五次幂,解级数的导数等于正弦伴随级数乘以解级数的四次幂)及不变量(解级数的平方减去正弦伴随级数的平方等于一),对解级数的各次幂求两次导数得到各列的递推。将递推模 2 与模 3 约化,并用归纳法得到奇偶性与模 3 的符号规律。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 164–168, 162",
+        "path": "README.md",
+        "prior_credit": "The recurrence is credited to Seiichi Manyama (A281428, April 14, 2026); the proof and the congruences are by Haobo Ma and Wenlin Zhang.",
+        "revision": "4d8e368057e979be9ea65486011bde3f08d94c33",
+        "sha256": "49f02cabd78224719a0e5201c6a5e59e73263b463cb1867fe30e27872e055e70"
+      },
+      "state": "preparing",
+      "target_digest": "b75f588c4e58a30b0023aaeb1c42f049d004ba4a05ffb04aca3f63db7c3a3ab7"
+    }
+  }
 }
