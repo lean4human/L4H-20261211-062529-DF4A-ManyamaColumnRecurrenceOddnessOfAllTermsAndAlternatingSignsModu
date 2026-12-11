@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(n,k)=(2n)!\\,[x^{2n}]C^k$ with $C$ as above, so $a(n)=A(n,1)$. Then $A(0,k)=1$ for all $k\\ge0$, and for $n\\ge1$, $k\\ge0$: $A(n,k)=k(k+4)A(n-1,k+8)-k(k+3)A(n-1,k+6)$. Moreover every $a(n)$ is an odd integer, and $a(n)\\equiv(-1)^{n-1}\\pmod3$ for $n\\ge1$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\nopen PowerSeries\n\n-- Formal cosh series: cosh y = Σ_{m≥0} y^{2m}/(2m)!  (eq:source).\nnoncomputable def coshSeries : PowerSeries ℚ :=\n  PowerSeries.mk fun n => if Even n then 1 / (n.factorial : ℚ) else 0\n\n-- Formal integral ∫_0^x f(t) dt.\nnoncomputable def integ (f : PowerSeries ℚ) : PowerSeries ℚ :=\n  PowerSeries.mk fun n => if n = 0 then 0 else PowerSeries.coeff (n - 1) f / (n : ℚ)\n\n-- eq:source: C(x) = cosh(∫_0^x C(t)^4 dt).\ndef IsSol (C : PowerSeries ℚ) : Prop :=\n  C = PowerSeries.subst (integ (C ^ 4)) coshSeries\n\n-- Section 2: A(n,k) = (2n)! [x^{2n}] C^k; a(n) = A(n,1).\nnoncomputable def colA (C : PowerSeries ℚ) (n k : ℕ) : ℚ :=\n  ((2 * n).factorial : ℚ) * PowerSeries.coeff (2 * n) (C ^ k)\n\n-- Lemma (lem:columns).\ndef wishpool_target_prop : Prop :=\n  (∃ C : PowerSeries ℚ, IsSol C) ∧\n  ∀ C : PowerSeries ℚ, IsSol C →\n    (∀ k : ℕ, colA C 0 k = 1) ∧\n    (∀ k n : ℕ, 1 ≤ n →\n      colA C n k = (k : ℚ) * ((k : ℚ) + 4) * colA C (n - 1) (k + 8)\n                   - (k : ℚ) * ((k : ℚ) + 3) * colA C (n - 1) (k + 6)) ∧\n    (∀ n : ℕ, ∃ z : ℤ, (z : ℚ) = colA C n 1 ∧ Odd z) ∧\n    (∀ n : ℕ, 1 ≤ n → ∃ z : ℤ, (z : ℚ) = colA C n 1 ∧ z ≡ (-1) ^ (n - 1) [ZMOD 3])\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-4d8e368057e979be9ea65486011bde3f08d94c33",
+  "reading": {
+    "en": {
+      "contribution": "Using the system in which the derivative of the sine companion series is the fifth power of the solution series and the derivative of the solution series is the sine companion series times the fourth power of the solution series, together with the invariant that the square of the solution series minus the square of the sine companion series equals one, one differentiates each power of the solution series twice to obtain the recurrence for the columns. Reducing the recurrence modulo 2 and 3 yields the parity and the modulo 3 sign pattern by induction.",
+      "credit": "The recurrence is credited to Seiichi Manyama (A281428, April 14, 2026); the proof and the congruences are by Haobo Ma and Wenlin Zhang.",
+      "motivation": "The recurrence gives a purely arithmetic handle on the sequence, and the parity and modulo 3 facts show that Bala's condition of coprimality to 6 cannot be weakened.",
+      "statement": "Let $A(n,k)=(2n)!\\,[x^{2n}]C^k$ with $C$ as above, so $a(n)=A(n,1)$. Then $A(0,k)=1$ for all $k\\ge0$, and for $n\\ge1$, $k\\ge0$: $A(n,k)=k(k+4)A(n-1,k+8)-k(k+3)A(n-1,k+6)$. Moreover every $a(n)$ is an odd integer, and $a(n)\\equiv(-1)^{n-1}\\pmod3$ for $n\\ge1$.",
+      "title": "Manyama column recurrence, oddness of all terms and alternating signs modulo 3"
+    },
+    "zh": {
+      "contribution": "利用微分系统(正弦伴随级数的导数等于解级数的五次幂,解级数的导数等于正弦伴随级数乘以解级数的四次幂)及不变量(解级数的平方减去正弦伴随级数的平方等于一),对解级数的各次幂求两次导数得到各列的递推。将递推模 2 与模 3 约化,并用归纳法得到奇偶性与模 3 的符号规律。",
+      "credit": "该递推归功于 Seiichi Manyama(A281428,2026年4月14日);证明与同余结论由 Haobo Ma 与 Wenlin Zhang 给出。",
+      "motivation": "该递推为数列提供了纯算术的工具,奇偶性与模 3 的结论表明 Bala 的与 6 互素的条件不能放宽。",
+      "statement": "设 $A(n,k)=(2n)!\\,[x^{2n}]C^k$,$C$ 同上,则 $a(n)=A(n,1)$。对所有 $k\\ge0$ 有 $A(0,k)=1$,且对 $n\\ge1$,$k\\ge0$:$A(n,k)=k(k+4)A(n-1,k+8)-k(k+3)A(n-1,k+6)$。此外每个 $a(n)$ 都是奇整数,且 $n\\ge1$ 时 $a(n)\\equiv(-1)^{n-1}\\pmod3$。",
+      "title": "Manyama 列递推、各项为奇数及模 3 的正负交替"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-062529-DF4A-ManyamaColumnRecurrenceOddnessOfAllTermsAndAlternatingSignsModu",
+  "review_scope": {
+    "boundary_cases": "k=0 included (recurrence gives A(n,0)=0 for n>=1). n=0 included for oddness (a(0)=1), excluded for the mod 3 statement (a(0)=1 while (-1)^{-1} would be -1).",
+    "correspondence": {
+      "conclusion": "A(0,k)=1; A(n,k)=k(k+4)A(n-1,k+8)-k(k+3)A(n-1,k+6) for n>=1; a(n) is an odd integer for all n; a(n) is congruent to (-1)^{n-1} mod 3 for n >= 1.",
+      "correspondence": "colA C n k = (2n)![x^{2n}]C^k is the source's A(n,k). The Lean states A(0,k)=1 for all k, the recurrence `A(n,k)=k(k+4)A(n-1,k+8)-k(k+3)A(n-1,k+6)` in ℚ for n ≥ 1 (so the ℕ subtraction n-1 is safe), oddness of an integer equal to a(n)=A(n,1) for every n ≥ 0, and a(n) ≡ (-1)^{n-1} (mod 3) for n ≥ 1 (the exponent n-1 in ℕ is safe under 1 ≤ n). These are exactly the lemma's assertions with the source's ranges, and the existence conjunct makes them non-vacuous.",
+      "definitions": "C as in eq:source; $A(n,k)=(2n)![x^{2n}]C^k$; $a(n)=A(n,1)$.",
+      "hypotheses": "C solves eq:source.",
+      "reviewer": "site-review-M5kXdoLygfxI8dNx9QSqveq0i1hlxX_BfFPtcmceudA",
+      "scope": "Original curated target direct-6d862f2fa3cc26041758f9f5 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $A(n,k)=(2n)!\\,[x^{2n}]C^k$ with $C$ as above, so $a(n)=A(n,1)$. Then $A(0,k)=1$ for all $k\\ge0$, and for $n\\ge1$, $k\\ge0$: $A(n,k)=k(k+4)A(n-1,k+8)-k(k+3)A(n-1,k+6)$. Moreover every $a(n)$ is an odd integer, and $a(n)\\equiv(-1)^{n-1}\\pmod3$ for $n\\ge1$."
+    },
+    "dependencies": "ODE system S'=C^5, C'=SC^4 and invariant C^2-S^2=1 (proof of thm:main).",
+    "domains": "k, n natural numbers.",
+    "nonvacuity": "Existence of C (thm:main); A(1,k)=k by the source proof.",
+    "preparer": "site-publication-4d8e368057e979be9ea65486011bde3f08d94c33",
+    "reviewer": "site-review-M5kXdoLygfxI8dNx9QSqveq0i1hlxX_BfFPtcmceudA",
+    "source_sha256": "49f02cabd78224719a0e5201c6a5e59e73263b463cb1867fe30e27872e055e70",
+    "target_digest": "b75f588c4e58a30b0023aaeb1c42f049d004ba4a05ffb04aca3f63db7c3a3ab7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 164–168, 162",
+    "path": "README.md",
+    "prior_credit": "The recurrence is credited to Seiichi Manyama (A281428, April 14, 2026); the proof and the congruences are by Haobo Ma and Wenlin Zhang.",
+    "revision": "4d8e368057e979be9ea65486011bde3f08d94c33",
+    "sha256": "49f02cabd78224719a0e5201c6a5e59e73263b463cb1867fe30e27872e055e70"
+  },
+  "source_digest": "49f02cabd78224719a0e5201c6a5e59e73263b463cb1867fe30e27872e055e70",
+  "sources": {
+    "README.md": {
+      "sha256": "49f02cabd78224719a0e5201c6a5e59e73263b463cb1867fe30e27872e055e70"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\n-- Formal cosh series: cosh y = Σ_{m≥0} y^{2m}/(2m)!  (eq:source).\nnoncomputable def coshSeries : PowerSeries ℚ :=\n  PowerSeries.mk fun n => if Even n then 1 / (n.factorial : ℚ) else 0\n\n-- Formal integral ∫_0^x f(t) dt.\nnoncomputable def integ (f : PowerSeries ℚ) : PowerSeries ℚ :=\n  PowerSeries.mk fun n => if n = 0 then 0 else PowerSeries.coeff (n - 1) f / (n : ℚ)\n\n-- eq:source: C(x) = cosh(∫_0^x C(t)^4 dt).\ndef IsSol (C : PowerSeries ℚ) : Prop :=\n  C = PowerSeries.subst (integ (C ^ 4)) coshSeries\n\n-- Section 2: A(n,k) = (2n)! [x^{2n}] C^k; a(n) = A(n,1).\nnoncomputable def colA (C : PowerSeries ℚ) (n k : ℕ) : ℚ :=\n  ((2 * n).factorial : ℚ) * PowerSeries.coeff (2 * n) (C ^ k)\n\n-- Lemma (lem:columns).\ndef wishpool_target_prop : Prop :=\n  (∃ C : PowerSeries ℚ, IsSol C) ∧\n  ∀ C : PowerSeries ℚ, IsSol C →\n    (∀ k : ℕ, colA C 0 k = 1) ∧\n    (∀ k n : ℕ, 1 ≤ n →\n      colA C n k = (k : ℚ) * ((k : ℚ) + 4) * colA C (n - 1) (k + 8)\n                   - (k : ℚ) * ((k : ℚ) + 3) * colA C (n - 1) (k + 6)) ∧\n    (∀ n : ℕ, ∃ z : ℤ, (z : ℚ) = colA C n 1 ∧ Odd z) ∧\n    (∀ n : ℕ, 1 ≤ n → ∃ z : ℤ, (z : ℚ) = colA C n 1 ∧ z ≡ (-1) ^ (n - 1) [ZMOD 3])\n",
+    "state": "preparing",
+    "target_digest": "b75f588c4e58a30b0023aaeb1c42f049d004ba4a05ffb04aca3f63db7c3a3ab7"
+  },
+  "target_id": "proposition"
+}
